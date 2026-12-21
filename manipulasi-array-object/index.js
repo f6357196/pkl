@@ -54,3 +54,30 @@ tambahBarang({ id: 1, name: "Laptop Cadangan", category: "Elektronik", price: 70
 
 console.log("=== Seluruh Data Setelah Penambahan ===");
 console.log(assets);
+
+// === TAHAP 3: MENGUBAH DATA OBJECT ===
+console.log("=== Tahap 3: Mengubah Data Object ===");
+
+function ubahBarangById(id, perubahan) {
+  const barang = assets.find((item) => item.id === id);
+  if (!barang) {
+    console.log(`Barang dengan ID ${id} tidak ditemukan.`);
+    return;
+  }
+
+  console.log("Sebelum diubah:", { ...barang });
+
+  if (perubahan.name !== undefined) barang.name = perubahan.name;
+  if (perubahan.price !== undefined) barang.price = perubahan.price;
+  if (perubahan.stock !== undefined) barang.stock = perubahan.stock;
+  if (perubahan.condition !== undefined) barang.condition = perubahan.condition;
+
+  console.log("Sesudah diubah:", { ...barang });
+}
+
+ubahBarangById(1, { name: "Laptop Lenovo", stock: 8 });
+ubahBarangById(2, { condition: "Perlu Perbaikan", price: 4200000 });
+ubahBarangById(99, { name: "Barang Tidak Ada" });
+
+console.log("=== Seluruh Data Setelah Perubahan ===");
+console.log(assets);
