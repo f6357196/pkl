@@ -6,6 +6,7 @@ const assets = [
   { id: 5, name: "Printer", category: "Elektronik", price: 2200000, stock: 3, condition: "Perlu Perbaikan" }
 ];
 
+// === TAHAP 1: MEMAHAMI ARRAY OF OBJECTS ===
 console.log("=== 1. Seluruh Data Inventaris ===");
 console.log(assets);
 
@@ -30,3 +31,26 @@ assets.forEach((item) => {
 
 console.log("=== 7. Jumlah Seluruh Data Inventaris ===");
 console.log(assets.length);
+
+// === TAHAP 2: MENAMBAHKAN DATA ===
+console.log("=== Tahap 2: Tambah Data Baru ===");
+
+function tambahBarang(barangBaru) {
+  const sudahAda = assets.some((item) => item.id === barangBaru.id);
+  if (sudahAda) {
+    console.log(`Gagal menambah: ID ${barangBaru.id} sudah digunakan.`);
+    return;
+  }
+  assets.push(barangBaru);
+  console.log(`Berhasil menambah: ${barangBaru.name} (ID: ${barangBaru.id})`);
+}
+
+tambahBarang({ id: 6, name: "Papan Tulis", category: "Furniture", price: 650000, stock: 6, condition: "Baik" });
+tambahBarang({ id: 7, name: "Speaker Aktif", category: "Elektronik", price: 1200000, stock: 4, condition: "Baik" });
+tambahBarang({ id: 8, name: "Lemari Arsip", category: "Furniture", price: 1800000, stock: 2, condition: "Perlu Perbaikan" });
+
+// Uji coba ID duplikat
+tambahBarang({ id: 1, name: "Laptop Cadangan", category: "Elektronik", price: 7000000, stock: 3, condition: "Baik" });
+
+console.log("=== Seluruh Data Setelah Penambahan ===");
+console.log(assets);
