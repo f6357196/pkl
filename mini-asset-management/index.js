@@ -56,3 +56,28 @@ addAsset({ id: 1, name: "Laptop Cadangan", category: "Elektronik", price: 700000
 
 console.log("\n=== Seluruh Data Setelah Penambahan ===");
 console.log(assets);
+
+// ==========================================
+// TAHAP 3: MENCARI DAN MEMFILTER DATA
+// ==========================================
+function findAssetById(id) {
+  return assets.find((item) => item.id === id) || null;
+}
+
+function filterAssetsByCategory(category) {
+  return assets.filter((item) => item.category.toLowerCase() === category.toLowerCase());
+}
+
+function filterAssetsByCondition(condition) {
+  return assets.filter((item) => item.condition.toLowerCase() === condition.toLowerCase());
+}
+
+console.log("\n=== TAHAP 3.1: Cari Barang Berdasarkan ID (ID: 2) ===");
+console.log(findAssetById(2));
+
+console.log("\n=== TAHAP 3.2: Filter Kategori 'Elektronik' ===");
+console.log(filterAssetsByCategory("Elektronik"));
+
+console.log("\n=== TAHAP 3.3: Filter Kondisi 'Baik' ===");
+console.log(filterAssetsByCondition("Baik"));
+
