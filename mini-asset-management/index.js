@@ -81,3 +81,25 @@ console.log(filterAssetsByCategory("Elektronik"));
 console.log("\n=== TAHAP 3.3: Filter Kondisi 'Baik' ===");
 console.log(filterAssetsByCondition("Baik"));
 
+// ==========================================
+// TAHAP 4: MEMPERBARUI DATA (UPDATE)
+// ==========================================
+function updateAsset(id, updates) {
+  const target = assets.find((item) => item.id === id);
+  if (!target) {
+    console.log(`Gagal memperbarui: Barang dengan ID ${id} tidak ditemukan.`);
+    return false;
+  }
+
+  Object.assign(target, updates);
+  console.log(`Berhasil memperbarui barang ID ${id} ("${target.name}").`);
+  return true;
+}
+
+console.log("\n=== TAHAP 4: Memperbarui Stok dan Kondisi ===");
+updateAsset(2, { condition: "Perlu Perbaikan", stock: 3 });
+updateAsset(4, { stock: 20 });
+updateAsset(99, { stock: 1 }); // Uji coba ID yang tidak ada
+
+console.log("\n=== Seluruh Data Setelah Update ===");
+console.log(assets);
