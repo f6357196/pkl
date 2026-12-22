@@ -51,7 +51,7 @@ addAsset({ id: 6, name: "Papan Tulis", category: "Furniture", price: 1200000, st
 addAsset({ id: 7, name: "Router", category: "Elektronik", price: 950000, stock: 6, condition: "Baik" });
 addAsset({ id: 8, name: "Lampu Belajar", category: "Elektronik", price: 250000, stock: 8, condition: "Baik" });
 
-// Uji coba ID yang sudah digunakan
+
 addAsset({ id: 1, name: "Laptop Cadangan", category: "Elektronik", price: 7000000, stock: 2, condition: "Baik" });
 
 console.log("\n=== Seluruh Data Setelah Penambahan ===");
@@ -99,7 +99,28 @@ function updateAsset(id, updates) {
 console.log("\n=== TAHAP 4: Memperbarui Stok dan Kondisi ===");
 updateAsset(2, { condition: "Perlu Perbaikan", stock: 3 });
 updateAsset(4, { stock: 20 });
-updateAsset(99, { stock: 1 }); // Uji coba ID yang tidak ada
+updateAsset(99, { stock: 1 }); 
 
 console.log("\n=== Seluruh Data Setelah Update ===");
+console.log(assets);
+
+// ==========================================
+// TAHAP 5: MENGHAPUS DATA (DELETE)
+// ==========================================
+function deleteAsset(id) {
+  const index = assets.findIndex((item) => item.id === id);
+  if (index === -1) {
+    console.log(`Gagal menghapus: Barang dengan ID ${id} tidak ditemukan.`);
+    return false;
+  }
+
+  const [removed] = assets.splice(index, 1);
+  console.log(`Berhasil menghapus barang ID ${id} ("${removed.name}").`);
+  return true;
+}
+
+console.log("\n=== TAHAP 5: Menghapus Barang ID 3 ===");
+deleteAsset(3);
+deleteAsset(99); 
+console.log("\n=== Seluruh Data Setelah Hapus ===");
 console.log(assets);
