@@ -124,3 +124,36 @@ deleteAsset(3);
 deleteAsset(99); 
 console.log("\n=== Seluruh Data Setelah Hapus ===");
 console.log(assets);
+
+// ==========================================
+// TAHAP 6: RINGKASAN / LAPORAN INVENTARIS
+// ==========================================
+function getInventorySummary(items) {
+  const totalJenisBarang = items.length;
+  const totalUnitStok = items.reduce((sum, item) => sum + item.stock, 0);
+  const totalNilaiAset = items.reduce(
+    (sum, item) => sum + item.price * item.stock,
+    0
+  );
+
+  const ringkasanKategori = items.reduce((acc, item) => {
+    acc[item.category] = (acc[item.category] || 0) + item.stock;
+    return acc;
+  }, {});
+
+  const ringkasanKondisi = items.reduce((acc, item) => {
+    acc[item.condition] = (acc[item.condition] || 0) + 1;
+    return acc;
+  }, {});
+
+  return {
+    totalJenisBarang,
+    totalUnitStok,
+    totalNilaiAset,
+    ringkasanKategori,
+    ringkasanKondisi,
+  };
+}
+
+console.log("\n=== TAHAP 6: Ringkasan Inventaris Akhir ===");
+console.log(getInventorySummary(assets));
